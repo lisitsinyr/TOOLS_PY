@@ -731,7 +731,7 @@ def check_link (link:str) -> None:
     # Разбираем ссылку
     parsed_url = urlparse (link)
     root = parsed_url.netloc
-    if root == 't.me':
+    if root == 't.me' or root == 'telegram.me':
         GlinkT = link
         # print (f'{GlinkT=}')
         # print (f'{parsed_url=}')
@@ -847,6 +847,7 @@ def main ():
     # https://t.me/channelname/1234
     # или
     # https://t.me/c/123456789/1234
+    # https://telegram.me/zen_of_python/4856
     # ---------------------------------------------------------------
     # Gmessage_url = 'https://t.me/GardeZ66/13311'
     # Gmessage_url = 'https://t.me/Selectel/5813'
