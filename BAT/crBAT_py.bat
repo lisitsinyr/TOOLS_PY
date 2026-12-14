@@ -1,6 +1,6 @@
 @echo off
 rem -------------------------------------------------------------------
-rem crBAT
+rem crBAT_py
 rem -------------------------------------------------------------------
 chcp 1251>NUL
 
@@ -100,28 +100,7 @@ rem ----------------------------------------------------------------------------
         echo ERROR: A1 not defined ...
         set OK=
     )
-    echo ARGS:!ARGS!
-
-    rem -------------------------------------------------------------------
-    rem ENV - 
-    rem -------------------------------------------------------------------
-
-    set VENV_DIR=D:\PROJECTS_LYR\CHECK_LIST\DESKTOP\Python\VENV
-
-    set PY_ENVNAME=%PY_ENVNAME%
-    if not defined PY_ENVNAME (
-        set PY_ENVNAME=P313
-    )
-    set VENV_DIR=!VENV_DIR!\!PY_ENVNAME!
-    rem echo ..P1.. VENV_DIR:!VENV_DIR!
-
-    set VENV_DIR=D:\PROJECTS_LYR\CHECK_LIST\DESKTOP\Python\VENV\P313
-    echo VENV_DIR:!VENV_DIR!
-
-    if not exist !VENV_DIR! (
-        echo INFO: Dir !VENV_DIR! not exist ...
-        exit /b 1
-    )
+    rem echo ..P1.. ARGS:!ARGS!
 
     rem -------------------------------------------------------------------
     rem SCRIPTS_DIR_PY - Каталог скриптов PY
@@ -130,6 +109,11 @@ rem ----------------------------------------------------------------------------
         set SCRIPTS_DIR_PY=D:\PROJECTS_LYR\CHECK_LIST\DESKTOP\Python\PROJECTS_PY\SCRIPTS_PY\SRC\SCRIPTS_PY
     )
     rem echo ..P1.. SCRIPTS_DIR_PY:!SCRIPTS_DIR_PY!
+    
+    call :CurrentDir || exit /b 1
+    echo CurrentDir:!CurrentDir!
+
+    set project_dir=D:\PROJECTS_LYR\CHECK_LIST\DESKTOP\Python\PROJECTS_PY\SCRIPTS_PY\
 
     rem -------------------------------------------------------------------
     rem TEST - 
@@ -151,11 +135,16 @@ rem ----------------------------------------------------------------------------
         set FULL_SCRIPT_NAME=.\!SCRIPT_NAME!.py
     )
 
-    call :VENV_START !VENV_DIR! || exit /b 1
+    set VENV_DIR=D:\PROJECTS_LYR\CHECK_LIST\DESKTOP\Python\PROJECTS_PY\SCRIPTS_PY\.venv\
+    echo ..P1.. VENV_DIR:!VENV_DIR!
+    
+    call :SET_VENV_DIR !project_dir! VENV_DIR !VENV_DIR! || exit /b 1
+    
+    rem call :VENV_START !VENV_DIR! || exit /b 1
 
-    python "!FULL_SCRIPT_NAME!" !OPTION! !ARGS!
+    rem python "!FULL_SCRIPT_NAME!" !OPTION! !ARGS!
 
-    call :VENV_STOP !VENV_DIR! || exit /b 1
+    rem call :VENV_STOP !VENV_DIR! || exit /b 1
 
     rem call :PressAnyKey || exit /b 1
 
