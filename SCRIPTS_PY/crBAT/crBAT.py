@@ -125,7 +125,7 @@ def main ():
     Largs = LArgParser.parse_args ()
     LDirectory = Largs.Directory
 
-    print(f'{LDirectory=}')
+    LULog.LoggerAdd (LULog.LoggerAPPS, LULog.TEXT, f'{LDirectory=}')
 
     if LDirectory == '':
         Lcurrent_dir = pathlib.Path.cwd ()

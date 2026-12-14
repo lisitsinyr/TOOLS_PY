@@ -167,17 +167,18 @@ def main ():
     LULog.LoggerTOOLS.level = logging.INFO
 
     LArgParser = LUParserARG.TArgParser (description = 'Параметры', prefix_chars = '-/')
-    LArg = LArgParser.ArgParser.add_argument ('Drive', type = str, help = 'Drive')
-    # LArg = LArgParser.ArgParser.add_argument ('Drive', nargs="?", type = str, default='E', help = 'Drive')
+    LArg = LArgParser.ArgParser.add_argument ('Drive', nargs="?", type = str, default='', help = 'Drive')
     Largs = LArgParser.parse_args ()
     LDrive = Largs.Drive
-    LULog.LoggerAdd (LULog.LoggerAPPS, LULog.TEXT, f'Drive = {LDrive}')
 
-    # for Drive in ["E:\\", ]:
-    #     getINFO (Drive)
-    for p in psutil.disk_partitions ():
-        Drive = p.device
-        getINFO (Drive)
+    LULog.LoggerAdd (LULog.LoggerAPPS, LULog.TEXT, f'{LDrive=}')
+
+    if LDrive == '':
+        for p in psutil.disk_partitions ():
+            _Drive = p.device
+            getINFO (_Drive)
+    else:
+        getINFO (LDrive+":\\")
 
     LULog.STOPLogging ()
 
