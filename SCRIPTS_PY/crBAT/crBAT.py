@@ -124,11 +124,14 @@ def main ():
     LArg = LArgParser.ArgParser.add_argument ('Directory', nargs="?", type = str, default='', help = 'Directory')
     Largs = LArgParser.parse_args ()
     LDirectory = Largs.Directory
+
+    print(f'{LDirectory=}')
+
     if LDirectory == '':
         Lcurrent_dir = pathlib.Path.cwd ()
         LDirectory = str (Lcurrent_dir)
 
-    LULog.LoggerAdd (LULog.LoggerAPPS, LULog.TEXT, f'Directory = {LDirectory}')
+    LULog.LoggerAdd (LULog.LoggerAPPS, LULog.TEXT, f'{LDirectory=}')
 
     getINFO (LDirectory)
 
