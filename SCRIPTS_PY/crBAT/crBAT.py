@@ -91,6 +91,9 @@ def getINFO(Directory: str):
     LFileINFO = pathlib.Path (Directory+'\\'+'cr.bat')
     print(LFileINFO)
 
+    if pathlib.Path.is_file (LFileINFO):
+        pathlib.Path (LFileINFO).unlink ()
+
     _FileINFO = LFileINFO.open ("a", encoding="cp1251")
 
     try:
