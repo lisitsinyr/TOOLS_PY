@@ -132,10 +132,26 @@ def getINFO(Drive: str):
         Drive_usage_free = usage.free
 
         # s = f"{Drive} {Drive_volume_label} — всего: {Drive_usage_total / 1e9:.1f} GB:", f"свободно: {Drive_usage_free / 1e9:.1f} GB"
-        # print(s)
-        s = f"{Drive} {Drive_volume_label} - всего: {Drive_usage_total:_}"+f"свободно: {Drive_usage_free:_}"
-        _FileINFO.write (s+"\n")
+
+        s = '='*100
         print(s)
+        _FileINFO.write (s + "\n")
+
+        s = f"{Drive} {Drive_volume_label}"
+        print(s)
+        _FileINFO.write (s+"\n")
+
+        s = f"    всего:    {Drive_usage_total:_}"
+        print(s)
+        _FileINFO.write (s+"\n")
+
+        s = f"    свободно: {Drive_usage_free:_}"
+        print(s)
+        _FileINFO.write (s+"\n")
+
+        s = '='*100
+        print(s)
+        _FileINFO.write (s + "\n")
 
         LDirectory = Drive
         if not LUFile.DirectoryExists(LDirectory):

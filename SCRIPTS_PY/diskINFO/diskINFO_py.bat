@@ -140,11 +140,11 @@ rem ----------------------------------------------------------------------------
     
     call :SET_VENV_DIR !project_dir! VENV_DIR !VENV_DIR! || exit /b 1
     
-    rem call :VENV_START !VENV_DIR! || exit /b 1
+    call :VENV_START !VENV_DIR! || exit /b 1
 
-    rem python "!FULL_SCRIPT_NAME!" !OPTION! !ARGS!
+    python "!FULL_SCRIPT_NAME!" !OPTION! !ARGS!
 
-    rem call :VENV_STOP !VENV_DIR! || exit /b 1
+    call :VENV_STOP !VENV_DIR! || exit /b 1
 
     rem call :PressAnyKey || exit /b 1
 
