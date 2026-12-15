@@ -72,35 +72,33 @@ rem ----------------------------------------------------------------------------
     rem OPTION
     rem -------------------------------------
     set OPTION=
-    set O1_Name=O1
-    set O1_Caption=O1_Caption
-    set O1_Default=
-    set O1=!O1_Default!
-    set PN_CAPTION=!O1_Caption!
-    call :Read_P O1 !O1! || exit /b 1
-    rem echo ..P1.. O1:!O1!
-    if defined O1 (
-        set OPTION=!OPTION! -!O1_Name! "!O1!"
+    
+    rem -------------------------------------------------------------------
+    rem Drive
+    rem -------------------------------------------------------------------
+    set VarName=Drive
+    rem echo ..S1.. VarName:!VarName!
+    set VarValue=%~1
+    if not defined VarValue (
+        set VarValue=""
     ) else (
-        echo INFO: O1 [O1_Name:!O1_Name! O1_Caption:!O1_Caption!] not defined ...
+        if defined !VarName! (
+            set VarValue=!%VarName%!
+        ) else (
+            set VarValue=%~1
+        )
     )
-    rem echo ..P1.. OPTION:!OPTION!
+    rem echo ..S1.. VarValue:!VarValue!
+    if not defined !VarName! (
+        call :Read_P !VarName! "!VarValue!" "Drive" "" || exit /b 1
+    )
+    rem echo ..S1.. OPTION:!OPTION!
 
     rem -------------------------------------
     rem ARGS
     rem -------------------------------------
-    rem Проверка на обязательные аргументы
-    set A1=D:\PROJECTS_LYR\CHECK_LIST\OS\UNIX\PROJECTS_UNIX\COMMANDS_SH\SRC\TOOLS
-    set PN_CAPTION=Directory
-    call :Read_P A1 !A1! || exit /b 1
-    echo A1:!A1!
-    if defined A1 (
-        set ARGS=!ARGS! !A1!
-    ) else (
-        echo ERROR: A1 not defined ...
-        set OK=
-    )
-    rem echo ..P1.. ARGS:!ARGS!
+    set ARGS=
+    rem echo ..S1.. ARGS:!ARGS!
 
     rem -------------------------------------------------------------------
     rem SCRIPTS_DIR_PY - Каталог скриптов PY
