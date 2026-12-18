@@ -45,7 +45,8 @@ from lyrpy.LUFileUtils import GMask
 def FuncDir (ADirectory: str, APathDest: str):
     """FuncDir"""
 #beginfunction
-    global _FileINFO
+    global _FileINFO_BAT
+    global _FileINFO_TXT
 
     # Lstat = os.stat(ADirectory)
     # LAttr = (LUFile.GetFileAttr (ADirectory))
@@ -56,10 +57,13 @@ def FuncDir (ADirectory: str, APathDest: str):
     # print(Lspisok)
 
     LDirectory = Lspisok[-1]
-    s = 'mkdir  "'+LDirectory+'"'
-    _FileINFO.write (s + "\n")
+    LULog.LoggerAdd (LULog.LoggerAPPS, LULog.TEXT, LDirectory)
 
-    LULog.LoggerAdd (LULog.LoggerAPPS, LULog.TEXT, s)
+    s1 = '**'+LDirectory+'**'
+    _FileINFO_TXT.write (s1 + "\n")
+    s2 = 'mkdir  "'+LDirectory+'"'
+    _FileINFO_BAT.write (s2 + "\n")
+
 #endfunction
 
 #------------------------------------------
@@ -86,22 +90,29 @@ def FuncFile (AFileName: str, APathDest: str):
 def getINFO(Directory: str):
     """ getINFO """
 # beginfunction
-    global _FileINFO
+    global _FileINFO_BAT
+    global _FileINFO_TXT
 
-    LFileINFO = pathlib.Path (Directory+'\\'+'cr.bat')
-    print(LFileINFO)
+    LFileINFO_BAT = pathlib.Path (Directory+'\\'+'cr.bat')
+    print(LFileINFO_BAT)
+    if pathlib.Path.is_file (LFileINFO_BAT):
+        pathlib.Path (LFileINFO_BAT).unlink ()
+    _FileINFO_BAT = LFileINFO_BAT.open ("a", encoding="cp1251")
 
-    if pathlib.Path.is_file (LFileINFO):
-        pathlib.Path (LFileINFO).unlink ()
-
-    _FileINFO = LFileINFO.open ("a", encoding="cp1251")
+    LFileINFO_TXT = pathlib.Path (Directory+'\\'+'cr.txt')
+    print(LFileINFO_TXT)
+    if pathlib.Path.is_file (LFileINFO_TXT):
+        pathlib.Path (LFileINFO_TXT).unlink ()
+    _FileINFO_TXT = LFileINFO_TXT.open ("a", encoding="cp1251")
 
     try:
         LUFileUtils.__ListDir (Directory, GMask,
                        False, '', 'CONSOLE', 0, FuncDir, FuncFile)
     except PermissionError:
         pass
-    _FileINFO.close()
+
+    _FileINFO_BAT.close()
+    _FileINFO_TXT.close()
 
 #endfunction
 
